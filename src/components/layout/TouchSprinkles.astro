@@ -1,0 +1,46 @@
+---
+// A piping bag for the mouse pointer (a real cursor, so it is never late and never blocks a click),
+// a line of cream that melts behind it, and a few sprinkles on every tap.
+---
+
+<script>
+  const colours = ['#ffb45e', '#f1b3b5', '#fbefdc', '#b4c78f', '#e8505b'];
+  const bit = (css: string, moves: Keyframe[], ms: number) => {
+    const i = document.createElement('i');
+    i.style.cssText = `position:fixed;pointer-events:none;z-index:99;${css}`;
+    document.body.append(i);
+    void i.animate(moves, { duration: ms, easing: 'ease-out' }).finished.finally(() => i.remove());
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('pointerdown', (e) => {
+      if ((e.target as Element).closest('input, textarea, select')) return;
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2 + Math.random();
+        bit(`left:${e.clientX - 4}px;top:${e.clientY - 2}px;width:9px;height:4px;border-radius:2px;background:${colours[i % 5]}`,
+          [{ transform: `rotate(${a}rad)` }, { transform: `translate(${Math.cos(a) * 38}px,${Math.sin(a) * 38 + 14}px) rotate(${a + 3}rad)`, opacity: 0 }], 480);
+      }
+    }, { passive: true });
+
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let [x, y] = [0, 0];
+      addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || Math.hypot(e.clientX - x, e.clientY - y) < 15) return;
+        [x, y] = [e.clientX, e.clientY];
+        bit(`left:${x - 5}px;top:${y - 5}px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f8c9cf)`,
+          [{ transform: 'scale(1)', opacity: 0.85 }, { transform: 'translateY(9px) scale(0.15)', opacity: 0 }], 520);
+      }, { passive: true });
+    }
+  }
+</script>
+
+<style is:global>
+  @media (hover: hover) and (pointer: fine) {
+    :root {
+      --bag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg stroke='%233a1820' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M9 13L13 9 30 17C36 20 38 24 36 29L29 36C24 38 20 36 17 30Z' fill='%23f7a8b8'/%3E%3Cpath d='M2 2L13 9 9 13Z' fill='%23e8b45a'/%3E%3Cpath d='M29 36L36 29 42 33C43 36 41 38 40 38 41 40 38 43 35 42Z' fill='%23fff1dc'/%3E%3C/g%3E%3Cpath d='M15 13L29 20M13 16L22 31' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") 2 2;
+      --bag-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg stroke='%233a1820' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M15 19L19 15 35 22C41 25 43 29 41 33L34 41C29 43 25 41 22 35Z' fill='%23e8505b'/%3E%3Cpath d='M8 8L19 15 15 19Z' fill='%23e8b45a'/%3E%3Cpath d='M34 41L41 33 46 37C47 40 45 42 44 42 45 44 42 47 39 46Z' fill='%23fff1dc'/%3E%3Cpath d='M9 1.5C11 3 14 2 14 5 17 7 14 9 14 11 12 14 9 12 8 14 5 14 5 11 2.500 11 1 8 3 7 3 5 4 2 7 4 9 1.500Z' fill='%23fff8ec'/%3E%3C/g%3E%3Cpath d='M21 19L34 25M19 22L27 36' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") 7 7;
+    }
+    body { cursor: var(--bag), auto; }
+    a, button, summary, label, input[type='color'] { cursor: var(--bag-on), pointer; }
+    input, textarea { cursor: text; }
+  }
+</style>

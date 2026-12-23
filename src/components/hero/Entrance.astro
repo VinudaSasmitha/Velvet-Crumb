@@ -1,0 +1,56 @@
+---
+import phoneAvif from '../../assets/scenes/shop-phone-540.avif?url';
+import phoneAvifBig from '../../assets/scenes/shop-phone-1080.avif?url';
+import phoneWebp from '../../assets/scenes/shop-phone-540.webp?url';
+import wideAvif from '../../assets/scenes/shop-desktop-960.avif?url';
+import wideAvifBig from '../../assets/scenes/shop-desktop-1920.avif?url';
+import wideWebp from '../../assets/scenes/shop-desktop-1920.webp?url';
+import shopShapes from '../../assets/shop3d/shop.bin?url';
+import chefShapes from '../../assets/shop3d/chef.bin?url';
+import street from '../../assets/shop3d/street-big.avif?url';
+import streetSmall from '../../assets/shop3d/street-small.avif?url';
+import room from '../../assets/shop3d/room-big.avif?url';
+import roomSmall from '../../assets/shop3d/room-small.avif?url';
+import { shop } from '../../config/shop';
+import styles from './Entrance.module.css';
+---
+
+<section class={styles.walk} id="walk" aria-labelledby="hero-title" data-scene="street">
+  <picture>
+    <source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset={`${wideAvif} 960w, ${wideAvifBig} 1920w`} sizes="100vw" />
+    <source media="(min-aspect-ratio: 1/1)" type="image/webp" srcset={wideWebp} />
+    <source type="image/avif" srcset={`${phoneAvif} 540w, ${phoneAvifBig} 1080w`} sizes="(max-width: 430px) 270px, 100vw" />
+    <img class={styles.picture} src={phoneWebp} width="1080" height="1920" fetchpriority="high"
+      alt={`The ${shop.name} cake shop on a quiet evening: a glowing sign, a red and cream striped awning and cakes in both windows`} />
+  </picture>
+  <div class={styles.live} id="walk-shop" role="img" data-shop={shopShapes} data-chef={chefShapes} data-street={street} data-street-small={streetSmall} data-room={room} data-room-small={roomSmall}
+    aria-label="The shop in 3D: the door opens, and inside our cheerful pastry chef pipes cream and strawberries onto a red velvet cake"></div>
+  <div class={styles.light} aria-hidden="true"></div>
+  <p class={styles.piped} aria-hidden="true">{shop.name}</p>
+  <div class={`${styles.words} ${styles.street}`}>
+    <h1 id="hero-title">{shop.headline}</h1>
+    <p class={styles.intro}>{shop.intro}</p>
+    <div class={styles.actions}>
+      <a class="button button--main" href="#studio">Custom Cakes</a>
+      <a class="button" href="#signature">Signature Cakes</a>
+      <button type="button" class="button" id="walk-play" hidden>Come inside (1 MB)</button>
+    </div>
+  </div>
+  <p class={`${styles.line} ${styles.door}`} aria-hidden="true">Come in. It smells like vanilla in here.</p>
+  <p class={`${styles.line} ${styles.icing}`} aria-hidden="true">One swirl at a time.</p>
+  <div class={`${styles.words} ${styles.end}`}>
+    <h2>Now it is your turn</h2>
+    <p>Tell her the shape, the layers and the words. She will ice yours next.</p>
+    <div class={styles.actions}>
+      <a class="button button--main" href="#studio">Design yours</a>
+      <a class="button" href="#signature">Signature Cakes</a>
+      <button type="button" class="button" id="walk-again">Play again</button>
+    </div>
+  </div>
+  <button type="button" class={styles.skip} id="walk-skip">Skip</button>
+</section>
+
+<script>
+  import { startEntrance } from '../../lib/entrance';
+  startEntrance(document.getElementById('walk')!);
+</script>

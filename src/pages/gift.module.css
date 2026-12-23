@@ -1,0 +1,19 @@
+.gift { position: relative; min-height: 100svh; display: grid; text-align: center; overflow: hidden; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.box, .cake, .card { grid-area: 1 / 1; position: relative; display: none; justify-items: center; padding: 0 var(--gutter); }
+[data-step='box'] .box { display: grid; grid-template-rows: 24svh 48svh auto; }
+.box h1 { font-size: var(--step-2); align-self: end; text-shadow: 0 2px 16px #000; }
+.box p { align-self: start; }
+.present { width: min(70vw, 20rem); height: 100%; border: 0; background: none; cursor: var(--bag-on, pointer), pointer; }
+
+[data-step='cake'] .cake { display: grid; align-content: space-between; padding-block: 13svh 4svh; animation: arrive 0.5s; }
+.wish { font-family: var(--serif); font-size: var(--step-2); line-height: 1.15; text-shadow: 0 2px 16px #000; }
+.controls { display: grid; gap: 0.7rem; justify-items: center; }
+.small { font-size: 0.9rem; color: var(--soft); max-width: 24rem; }
+
+[data-step='card'] .card { display: grid; }
+.card { place-self: center; gap: 1rem; margin: 1rem; padding: 2.4rem 1.6rem; max-width: 27rem; background: #fbefdc; color: #3b1a12; border-radius: var(--round); border-top: 10px solid var(--awning); box-shadow: 0 24px 80px rgb(0 0 0 / 0.5); animation: arrive 0.7s cubic-bezier(0.2, 0.8, 0.3, 1.2); outline: none; }
+.to { font: 400 2.8rem/1.15 var(--script); overflow-wrap: anywhere; }
+.message { font-size: var(--step-1); line-height: 1.5; overflow-wrap: anywhere; }
+.card .button, .card a { color: var(--cream); }
+@keyframes arrive { from { transform: translateY(2rem) scale(0.96); opacity: 0; } }

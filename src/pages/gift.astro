@@ -1,0 +1,88 @@
+---
+import cakePicture from '../assets/cakes/blush-velvet.webp?url';
+import { shop } from '../config/shop';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+import styles from './gift.module.css';
+---
+
+<BaseLayout title={`A surprise for you | ${shop.name}`} noindex bare>
+  <section class={styles.gift} id="gift" data-step="box" data-picture={cakePicture}>
+    <canvas id="gift-scene" class={styles.scene} role="img" aria-label="A red gift box tied with gold ribbon"></canvas>
+
+    <div class={styles.box}>
+      <h1 id="gift-hello">A surprise for you</h1>
+      <button type="button" id="gift-open" class={styles.present} aria-label="Open the box"></button>
+      <p>Tap the box to open it.</p>
+    </div>
+
+    <div class={styles.cake}>
+      <p class={styles.wish}>Make a wish, then blow.</p>
+      <div class={styles.controls}>
+        <button type="button" id="gift-tap" class="button button--main">Tap to blow</button>
+        <button type="button" id="gift-mic" class="button">Use my microphone</button>
+        <p class={styles.small} id="gift-mic-note">
+          The microphone only listens for a puff of air, on your phone. Nothing is recorded or sent, and it switches off afterwards.
+        </p>
+      </div>
+    </div>
+
+    <div class={styles.card} tabindex="-1" id="gift-card">
+      <p class={styles.to} id="gift-to"></p>
+      <p class={styles.message} id="gift-message"></p>
+      <a class="button button--main" href={withBase('/#studio')}>Design your own cake</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { listenForBlow } from '../lib/blowDetector';
+  import { startGiftScene } from '../lib/card/giftScene';
+  import { giftFromHash } from '../lib/giftLink';
+
+  const $ = (id: string) => document.getElementById(`gift-${id}`)!;
+  const room = document.getElementById('gift')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gift = giftFromHash(location.hash);
+  const scene = startGiftScene($('scene') as HTMLCanvasElement, gift.cake, gift.look, room.dataset.picture!, still);
+  // textContent, never HTML: the words come from a link anyone could have written.
+  if (gift.name) $('hello').textContent = `A surprise for ${gift.name}`;
+  $('to').textContent = gift.name ? `Dear ${gift.name},` : 'For you,';
+  $('message').textContent = gift.message || 'Someone thinks you deserve cake today.';
+  if (!navigator.mediaDevices?.getUserMedia) { $('mic').hidden = true; $('mic-note').hidden = true; }
+
+  let stop = () => {};
+  let out = false;
+
+  function blowOut() {
+    if (out) return;
+    out = true;
+    stop();
+    scene.blow();
+    setTimeout(() => {
+      room.dataset.step = 'card';
+      $('card').focus({ preventScroll: true });
+      scene.celebrate();
+    }, still ? 200 : 1900);
+  }
+
+  $('open').addEventListener('click', async () => {
+    room.dataset.step = 'opening';
+    await scene.open();
+    room.dataset.step = 'cake';
+    $('scene').setAttribute('aria-label', 'Your cake with five lit candles');
+    $('tap').focus({ preventScroll: true });
+  }, { once: true });
+  $('tap').addEventListener('click', blowOut);
+  $('mic').addEventListener('click', async () => {
+    try {
+      stop = await listenForBlow(blowOut);
+      $('mic').hidden = true;
+      $('mic-note').textContent = 'Listening. Blow at the bottom of your phone.';
+    } catch {
+      $('mic').hidden = true;
+      $('mic-note').textContent = 'The microphone is not available here. The button above works just as well.';
+    }
+  });
+  addEventListener('pagehide', () => stop());
+</script>

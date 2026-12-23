@@ -1,0 +1,55 @@
+---
+import { counterCakes } from '../../config/counter';
+import { kinds } from '../../config/kinds';
+import { MIN_NOTICE_DAYS } from '../../config/options';
+import { hasWhatsapp, shop } from '../../config/shop';
+import styles from './Footer.module.css';
+
+const pictures = import.meta.glob<string>('../../assets/cakes/*.avif', { eager: true, query: '?url', import: 'default' });
+const webp = import.meta.glob<string>('../../assets/cakes/*.webp', { eager: true, query: '?url', import: 'default' });
+// The last look at the counter. Phones show the ones in the middle.
+const parade = ['mango-sunshine', 'golden-21', 'be-mine', 'teddy-picnic', 'pearl-promise', 'unicorn-dream', 'triple-chocolate', 'amma', 'midnight-countdown'];
+const pages = [['Pick a cake', '#signature'], ['Design your own', '#studio'], ['Choose an occasion', '#celebrate'], ['How it works', '#how-title'], ['Good to know', '#faq']] as const;
+---
+
+<footer class={styles.footer}>
+  <div class={styles.top}>
+    <h2>Your cake is one message away</h2>
+    <p>Send us an idea, a photo or a finished design. We will take it from there.</p>
+    <div class={styles.actions}>
+      {hasWhatsapp && <a class="button button--main" href={`https://wa.me/${shop.whatsapp}`}>Message us on WhatsApp</a>}
+      <a class={`button ${styles.quiet}`} href="#studio">Design your cake</a>
+    </div>
+  </div>
+  <div class={styles.parade} aria-hidden="true">
+    {parade.map((id) => (
+      <picture>
+        <source type="image/avif" srcset={pictures[`../../assets/cakes/${id}.avif`]} />
+        <img src={webp[`../../assets/cakes/${id}.webp`]} width="480" height="480" loading="lazy" decoding="async" alt="" />
+      </picture>
+    ))}
+  </div>
+  <div class={styles.counter}>
+    <div class={styles.inner}>
+      <p class={styles.name}>{shop.name}</p>
+      <nav aria-label="Cakes by kind">
+        <h3>Our {counterCakes.length} cakes</h3>
+        <ul class={styles.two}>{kinds.map((k) => <li><a href="#signature" data-show-kind={k.id}>{k.name}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="On this page">
+        <h3>Around the shop</h3>
+        <ul>{pages.map(([name, to]) => <li><a href={to}>{name}</a></li>)}</ul>
+      </nav>
+      <div>
+        <h3>Ordering</h3>
+        <ul class={styles.facts}>
+          <li>Give us at least {MIN_NOTICE_DAYS} days</li>
+          <li>Collect it, or have it delivered</li>
+          <li>Pay after we confirm the total</li>
+          {hasWhatsapp && <li><a href={`tel:+${shop.whatsapp}`}>+{shop.whatsapp.replace(/^(94)(\d{2})(\d{3})(\d+)$/, '$1 $2 $3 $4')}</a></li>}
+        </ul>
+      </div>
+    </div>
+    <p class={styles.last}><span>© {new Date().getFullYear()} {shop.name}</span><a href="#main">Back to the shop door</a></p>
+  </div>
+</footer>

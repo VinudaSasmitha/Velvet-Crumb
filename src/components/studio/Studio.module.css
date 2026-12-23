@@ -1,0 +1,122 @@
+.studio { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.view { position: sticky; top: 0; z-index: 2; background: var(--night); padding-block: 0.5rem; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+.cake {
+  height: min(38svh, 22rem);
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  border-radius: 14px;
+  background: #2c1a14 url('../../assets/scenes/counter.avif') 50% 100% / cover;
+}
+/* The cake sits on its own little menu card. */
+.plate { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.55rem 1rem 0.5rem; border-radius: 20px 20px 0 0; background: #fff6e8; color: #2a1712; line-height: 1.25; }
+.plate b { font: 400 1.25rem var(--serif); }
+.plate strong { font: 400 1.25rem var(--serif); color: #9e1f2b; white-space: nowrap; }
+.frame { position: relative; padding: 0 7px 7px; border-radius: 0 0 20px 20px; background: #fff6e8; }
+/* While drawing on a phone, the cake steps back to leave room for the drawing. */
+@media (max-width: 899px) { .studio:has([data-draw]) .cake { height: 21svh; } .studio:has([data-draw]) .tools { display: none; } }
+.cake[data-over] { cursor: var(--bag-on, pointer), pointer; }
+.cake svg { width: 100%; height: 100%; }
+.wait { position: absolute; inset: 0; margin: auto; display: grid; place-content: center; justify-items: center; max-width: none; color: var(--soft); }
+.wait svg { height: 9rem; }
+.tools { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+.tools button { flex: 1; padding-inline: 0.5rem; font-size: 0.92rem; }
+
+/* The choices are printed on a cream menu card, where every colour shows as it really is. */
+.panel {
+  --night: #fff6e8; --dusk: #fffdf8; --wall: #fbe3c4; --cream: #2a1712; --soft: #6b4a3a; --amber: #b3222d; --line: #e2c8a6;
+  margin-inline: calc(var(--gutter) * -0.5);
+  padding: 0.4rem 1rem 1.2rem;
+  border-radius: 22px;
+  background: linear-gradient(#fff8ec, #fdebd2);
+  color: var(--cream);
+}
+.panel :global(.button) { background: #fffdf8; border-color: #b98d68; }
+.panel :global(.button:hover) { background: #ffe9cd; }
+.panel :global(.button--main) { background: var(--awning); border-color: var(--awning); color: #fff; }
+.panel :global(.button--main:hover) { background: #c92a36; }
+.panel { scroll-margin-top: calc(min(38svh, 22rem) + 7.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-content: start; min-width: 0; }
+.steps { display: flex; overflow-x: auto; gap: 0.25rem; border-bottom: var(--rule); scrollbar-width: none; }
+.panel .steps { border-color: var(--line); }
+.choices svg { width: 4.6rem; height: 4rem; margin: -0.2rem auto 0.2rem; }
+.choices .choice:has(svg) { justify-items: center; text-align: center; }
+.steps button { flex: none; min-height: 48px; padding: 0 0.8rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); font: inherit; cursor: var(--bag-on, pointer), pointer; }
+.steps [aria-current] { color: var(--cream); border-color: var(--amber); }
+/* With a mouse every step is in view, on two lines when there is not enough room for one. */
+@media (min-width: 900px) { .steps { flex-wrap: wrap; } .steps button { padding: 0 0.6rem; } }
+.notice { color: var(--amber); }
+.notice:empty { display: none; }
+
+.group { border: 0; margin: 0; padding: 0; display: grid; gap: 0.7rem; min-width: 0; justify-items: start; }
+.group legend, .group > label { font-family: var(--serif); font-size: var(--step-1); padding: 0; margin-bottom: 0.7rem; }
+.group > label { margin: 0; }
+.group .sub { font-family: inherit; font-size: 1rem; color: var(--soft); margin-bottom: 0.5rem; }
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr)); gap: 0.6rem; width: 100%; }
+/* Shapes are pictures first, so many fit on one screen. */
+.pictures { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.1rem, 1fr)); gap: 0.5rem; width: 100%; max-height: 27rem; overflow-y: auto; padding: 2px; scrollbar-width: thin; }
+.pictures .choice { min-height: 7.6rem; padding: 0.3rem 0.2rem 0.5rem; justify-items: center; text-align: center; font-size: 0.82rem; }
+.pictures svg { width: 100%; height: 4.4rem; transition: transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.pictures .choice:hover svg { transform: translateY(-3px); }
+.pictures .choice:has(:checked) svg { transform: scale(1.1); }
+.pictures b { line-height: 1.2; }
+.find { border-radius: 24px; color-scheme: light; }
+.tabs { display: flex; gap: 0.4rem; overflow-x: auto; width: 100%; scrollbar-width: none; }
+.tabs button { flex: none; min-height: 44px; padding: 0 0.95rem; border: 1px solid var(--line); border-radius: 22px; background: none; color: var(--soft); font: inherit; cursor: var(--bag-on, pointer), pointer; }
+.tabs [aria-pressed='true'] { background: var(--cream); color: var(--night); border-color: var(--cream); }
+.colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 0.4rem; width: 100%; }
+.colours button { height: 44px; border: 2px solid #fff; border-radius: 50%; width: 44px; box-shadow: inset 0 -6px 9px rgb(0 0 0 / 0.16), inset 0 5px 7px rgb(255 255 255 / 0.4), 0 1px 4px rgb(90 50 20 / 0.4); cursor: var(--bag-on, pointer), pointer; }
+.colours [aria-pressed='true'] { border-color: #fff; outline: 3px solid var(--amber); }
+.any { display: flex; align-items: center; gap: 0.8rem; min-height: 48px; cursor: var(--bag-on, pointer), pointer; }
+.any input { width: 64px; height: 44px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--dusk); cursor: var(--bag-on, pointer), pointer; }
+.short { width: 7rem; font-size: 1.3rem; text-align: center; }
+
+.choice {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.15rem;
+  min-height: 62px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: var(--dusk);
+  box-shadow: 0 2px 5px rgb(120 70 30 / 0.1);
+  line-height: 1.3;
+  cursor: var(--bag-on, pointer), pointer;
+}
+.choice input { position: absolute; z-index: 1; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: var(--bag-on, pointer), pointer; }
+.choice:has(:checked) { border-color: var(--amber); background: #ffe9e2; box-shadow: inset 0 0 0 1px var(--amber), 0 6px 14px rgb(120 40 20 / 0.16); }
+.choice:has(:focus-visible) { outline: 3px solid var(--amber); outline-offset: 2px; }
+.choice b { font-weight: 400; }
+.choice small { color: var(--soft); font-size: 0.85rem; }
+/* A dab of the real colour, shiny like fresh icing. */
+.dot { width: 40px; height: 40px; border-radius: 50%; margin-bottom: 0.3rem; box-shadow: inset 0 -6px 9px rgb(0 0 0 / 0.2), inset 0 5px 7px rgb(255 255 255 / 0.5), 0 2px 4px rgb(90 50 20 / 0.28); }
+.help { color: var(--soft); font-size: 0.9rem; }
+.help:empty { display: none; }
+.move { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.bill { display: grid; gap: 0.8rem; padding: 1.1rem; border-radius: var(--round); background: var(--wall); }
+.bill summary { display: flex; justify-content: space-between; align-items: baseline; min-height: 44px; cursor: var(--bag-on, pointer), pointer; }
+.bill strong, .total strong { font: 400 var(--step-1) var(--serif); }
+.bill ul { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+.panel .bill li { border-color: var(--line); }
+.bill li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; border-bottom: var(--rule); color: var(--soft); }
+
+.order { scroll-margin-top: 1rem; position: relative; z-index: 3; background: var(--night); }
+.form { display: grid; gap: 1.1rem; padding: 1.5rem 0; }
+.form h3 { font-size: var(--step-2); }
+.field { display: grid; gap: 0.35rem; }
+.error { color: var(--error); }
+.how { border: 0; padding: 0; margin: 0; display: grid; }
+.how label, .tick { display: flex; align-items: center; gap: 0.7rem; min-height: 44px; cursor: var(--bag-on, pointer), pointer; }
+.total { display: flex; justify-content: space-between; align-items: baseline; max-width: none; }
+.done { color: var(--amber); }
+
+@media (min-width: 900px) {
+  .studio { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .view { top: 1.5rem; margin: 0; padding: 0; }
+  .cake { height: min(66svh, 36rem); }
+  .panel { scroll-margin-top: 1.5rem; margin: 0; padding: 0.6rem 1.5rem 1.5rem; }
+  .order { grid-column: 2; }
+}

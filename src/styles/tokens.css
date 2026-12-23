@@ -1,0 +1,73 @@
+/* Colours, fonts and spacing for the whole site. */
+@font-face {
+  font-family: 'Berkshire Swash';
+  src: url('../assets/fonts/berkshire-swash-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/fonts/dm-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+/* Icing scripts: only downloaded when something on screen, or on the cake, actually uses them. */
+@font-face {
+  font-family: 'Grand Hotel';
+  src: url('../assets/fonts/grand-hotel-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fredoka';
+  src: url('../assets/fonts/fredoka-600.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Parisienne';
+  src: url('../assets/fonts/parisienne-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Stand-ins sized like the real fonts, so text barely moves when they arrive. */
+@font-face {
+  font-family: 'Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 102%;
+}
+@font-face {
+  font-family: 'Sans Fallback';
+  src: local('Arial');
+  size-adjust: 103%;
+}
+
+:root {
+  /* The shop after dark: the same colours as the Blender pictures. */
+  --night: #150f16;
+  --dusk: #1f1720; /* raised surfaces */
+  --wood: #6e3219;
+  --wood-light: #a9552a;
+  --wall: #2c1a14; /* warm panels */
+  --cream: #fbefdc;
+  --soft: #d9c2ad; /* quieter text */
+  --amber: #ffb45e;
+  --awning: #b3222d; /* main buttons and stripes */
+  --line: #5a4038;
+  --error: #ffb3a6;
+
+  --serif: 'Berkshire Swash', 'Serif Fallback', Georgia, serif;
+  --sans: 'DM Sans', 'Sans Fallback', Arial, sans-serif;
+  --script: 'Parisienne', cursive;
+
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --step-3: clamp(2.6rem, 1.6rem + 4.4vw, 5.5rem);
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section: clamp(4rem, 10vw, 8rem);
+  --rule: 1px solid var(--line);
+  --round: 14px;
+}

@@ -1,0 +1,29 @@
+
+.caramel { position: relative; display: grid; max-width: 90rem; margin: auto; }
+.caramel img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; -webkit-mask: linear-gradient(transparent, #000 14% 82%, transparent); mask: linear-gradient(transparent, #000 14% 82%, transparent); }
+.caramel div { padding: 0 var(--gutter) var(--section); }
+.caramel .button, .caramel a { margin-top: 1.4rem; }
+
+.how { list-style: none; counter-reset: step; margin: 2.2rem 0 0; padding: 0; display: grid; gap: 1.6rem; }
+.how li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr; }
+.how li::before { content: counter(step); grid-row: span 2; font: 400 2.4rem/1 var(--serif); color: var(--amber); }
+.how h3 { font-size: var(--step-1); }
+.how p { color: var(--soft); margin-top: 0.3rem; }
+.faq { margin-top: var(--section); display: grid; gap: 1.5rem; }
+.faq details { border-bottom: var(--rule); }
+.faq summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1.1rem; cursor: var(--bag-on, pointer), pointer; }
+.faq summary::after { content: '+'; color: var(--amber); font-size: 1.5rem; }
+.faq [open] summary::after { content: '\2212'; }
+.faq details p { color: var(--soft); padding-bottom: 1.1rem; }
+.ask { margin-top: 1.2rem; }
+.ask a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 900px) {
+  .caramel { grid-template-columns: 1fr 1.1fr; align-items: center; }
+  .caramel img { order: 2; }
+  .caramel div { padding-block: 0; }
+  .how { grid-template-columns: repeat(4, 1fr); }
+  .how li { grid-template-columns: 1fr; gap: 0.3rem; }
+  .how li::before { grid-row: auto; }
+  .faq { grid-template-columns: 1fr 1.6fr; }
+}

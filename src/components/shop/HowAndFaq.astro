@@ -1,0 +1,32 @@
+---
+import { MIN_NOTICE_DAYS, WRITING_MAX } from '../../config/options';
+import { hasWhatsapp, shop } from '../../config/shop';
+import styles from './Shop.module.css';
+
+const steps = [
+  ['Design', 'Build your cake here and watch the price as you go.'],
+  ['Send', 'One tap writes the whole order into WhatsApp. You press send.'],
+  ['Confirm', 'We reply about the date, allergies, delivery and payment.'],
+  ['Celebrate', 'Collect it or have it brought to you, then cut the first slice.'],
+];
+const questions = [
+  ['How early should I order?', `At least ${MIN_NOTICE_DAYS} days before you need the cake. If it is sooner, message us and we will tell you honestly if we can do it.`],
+  ['Is the price on the site final?', 'It is an estimate for the cake. Delivery is extra, and we confirm the total with you on WhatsApp before you pay.'],
+  ['Do you make egg-free cakes?', 'Yes, tick egg-free on the order form. If you have an allergy, write it there too. We will talk it through with you first, because our kitchen handles eggs, nuts, milk and wheat.'],
+  ['What can you write on the cake?', `Up to ${WRITING_MAX} letters, free, in Sinhala, Tamil or English.`],
+];
+---
+
+<section class="section" aria-labelledby="how-title">
+  <h2 id="how-title">From idea to first slice</h2>
+  <ol class={styles.how}>
+    {steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+  </ol>
+  <div class={styles.faq} id="faq">
+    <h2>Good to know</h2>
+    <div>
+      {questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      {hasWhatsapp && <p class={styles.ask}><a href={`https://wa.me/${shop.whatsapp}`}>Ask us something else on WhatsApp</a></p>}
+    </div>
+  </div>
+</section>

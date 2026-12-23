@@ -1,0 +1,70 @@
+---
+import { counterCakes, wordsFor } from '../../config/counter';
+import { budgets, kinds, sameWords } from '../../config/kinds';
+import { designToHash } from '../../lib/designLink';
+import { plain } from '../../lib/find';
+import { money } from '../../lib/price';
+import styles from './Signature.module.css';
+import tools from './Tools.module.css';
+import SliceViewer from './SliceViewer';
+
+const pictures = import.meta.glob<string>('../../assets/cakes/*.webp', { eager: true, query: '?url', import: 'default' });
+const light = import.meta.glob<string>('../../assets/cakes/*.avif', { eager: true, query: '?url', import: 'default' });
+const small = (id: string) => light[`../../assets/cakes/${id}.avif`];
+const picture = (id: string) => pictures[`../../assets/cakes/${id}.webp`]!;
+const cut = Object.fromEntries(counterCakes.map((c) => [c.id, picture(`${c.id}-cut`)]));
+const words = (c: (typeof counterCakes)[number]) => plain([...wordsFor(c), ...c.kinds.map((k) => `${kinds.find((o) => o.id === k)!.name} ${sameWords[k]}`)].join(' '));
+---
+
+<div class={styles.wall}>
+<div class="awning"></div>
+<section id="signature" class="section" aria-labelledby="signature-title">
+  <h2 id="signature-title">Pick one from the counter</h2>
+  <p class="lede">{counterCakes.length} cakes, ready to order as they are. Customize any of them, or cut one open and see what is inside.</p>
+  <form class={tools.tools} role="search" aria-label="Find a cake" data-needs-script>
+    <label class={tools.search}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+      <input type="search" data-search placeholder="Search: chocolate, heart, unicorn…" aria-label="Search cakes" autocomplete="off" enterkeyhint="search" />
+    </label>
+    <div class={tools.kinds} role="group" aria-label="Kind of cake">
+      <button type="button" data-kind="all" aria-pressed="true">All cakes</button>
+      {kinds.map((k) => <button type="button" data-kind={k.id} aria-pressed="false">{k.name}</button>)}
+    </div>
+    <div class={tools.line}>
+      <p><strong data-said role="status">{counterCakes.length} cakes</strong> <button type="button" class={tools.clear} data-clear hidden>Clear</button></p>
+      <select data-budget aria-label="Price">{budgets.map((b) => <option value={b.id}>{b.name}</option>)}</select>
+      <select data-sort aria-label="Order of the cakes"><option value="ours">Our favourites</option><option value="low">Lowest price</option><option value="high">Highest price</option></select>
+    </div>
+  </form>
+  <ul class={styles.shelves} data-shelves data-short>
+    {counterCakes.map((cake) => (
+      <li class={styles.cake} id={`cake-${cake.id}`} data-kinds={cake.kinds.join(' ')} data-price={cake.price} data-words={words(cake)}>
+        <picture class={styles.window}>
+          {small(cake.id) && <source type="image/avif" srcset={small(cake.id)} />}
+          <img src={picture(cake.id)} width="480" height="480" loading="lazy" decoding="async" alt={`${cake.name} cake`} />
+        </picture>
+        <div class={styles.card}>
+          <h3>{cake.name}</h3>
+          <p class={styles.note}>{cake.note}</p>
+          <p class={styles.price}>{money(cake.price)} <small>{cake.size}</small></p>
+          <a class={styles.change} href={designToHash(cake.design)} aria-label={`Customize ${cake.name}`}>Customize</a>
+          <button type="button" class={styles.cut} data-cake={cake.id} aria-label={`Cut a slice of ${cake.name}`}>Cut a slice</button>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class={tools.none} data-none hidden>
+    <h3>We have not baked that one yet</h3>
+    <p>Try another word, or design it yourself and we will bake it.</p>
+    <a class="button button--main" href="#studio">Design it yourself</a>
+    <button type="button" class="button" data-clear>Show all cakes</button>
+  </div>
+  <button type="button" class={`button ${tools.more}`} data-more data-needs-script>Show {counterCakes.length - 12} more</button>
+  <SliceViewer client:idle pictures={cut} />
+</section>
+</div>
+
+<script>
+  import { startCounter } from '../../lib/counter';
+  startCounter(document.getElementById('signature')!);
+</script>

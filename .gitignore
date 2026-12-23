@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+test-results/
+playwright-report/
+
+# Big raw renders: rebuild them with blender/build_shop.py
+blender/renders/
+*.blend1
+__pycache__/
+
+marketing/work/
+test-results/

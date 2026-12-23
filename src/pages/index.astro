@@ -1,0 +1,43 @@
+---
+import QRCode from 'qrcode';
+import Entrance from '../components/hero/Entrance.astro';
+import Reward from '../components/reward/Reward';
+import Celebrate from '../components/shop/Celebrate.astro';
+import HowAndFaq from '../components/shop/HowAndFaq.astro';
+import Signature from '../components/signature/Signature.astro';
+import CakeStudio from '../components/studio/CakeStudio';
+import { shop } from '../config/shop';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+
+// The code printed on every video card opens this website.
+const home = new URL(withBase('/'), Astro.site).href;
+const { size, data } = QRCode.create(home, { errorCorrectionLevel: 'M' }).modules;
+const qr = Array.from({ length: size }, (_, r) => Array.from(data.slice(r * size, (r + 1) * size), (v) => (v ? '1' : '0')).join(''));
+const address = home.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+
+<BaseLayout title={`${shop.name} | Boutique cake shop`}>
+  <Entrance />
+  <Signature />
+  <Celebrate />
+  <section id="studio" class="section" aria-labelledby="studio-title">
+    <h2 id="studio-title">The cake studio</h2>
+    <p class="lede">Tap any part of the cake to change it. Draw your own shape, stack your own layers, and watch the price as you go.</p>
+    <noscript><p class="lede">The studio needs JavaScript. You can still order: message us on WhatsApp at +{shop.whatsapp}.</p></noscript>
+    <CakeStudio client:visible={{ rootMargin: '400px' }} />
+    <Reward client:visible qr={qr} address={address} giftPage={withBase('/gift/')} />
+  </section>
+  <HowAndFaq />
+</BaseLayout>
+
+<script>
+  // The studio only wakes up near the screen, so a cake link has to bring the visitor to it.
+  const toStudio = () => location.hash.startsWith('#cake=') && document.getElementById('studio')?.scrollIntoView();
+  toStudio();
+  addEventListener('hashchange', toStudio);
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#cake="]');
+    if (link && link.hash === location.hash) dispatchEvent(new Event('hashchange'));
+  });
+</script>

@@ -1,0 +1,29 @@
+/* Closing time: a bright shop window, the cakes on the red counter, and everything worth finding under it. */
+.footer { --red: #8f1626; background: #ffe9cf; color: #2a1712; overflow: hidden; }
+.top { display: grid; justify-items: center; gap: 0.8rem; padding: clamp(3.2rem, 8vw, 6rem) var(--gutter) 0; text-align: center; }
+.top h2 { font-size: clamp(2.1rem, 1.3rem + 3.6vw, 4.2rem); max-width: 15ch; color: var(--red); }
+.top p { font-size: 1.1rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 0.6rem; }
+.quiet { background: none; border-color: #8f1626; color: #6d0f1c; }
+.quiet:hover { background: #ffd9b0; }
+
+/* The cakes stand shoulder to shoulder on the counter, the wedding cake in the middle. */
+.parade { display: flex; justify-content: center; align-items: flex-end; margin-top: 1rem; }
+.parade picture { flex: 0 0 clamp(7.5rem, 15vw, 15rem); margin-inline: clamp(-1.4rem, -1.2vw, -0.8rem); }
+.parade picture:nth-child(5) { flex-basis: clamp(10rem, 19vw, 19rem); z-index: 1; }
+.parade img { display: block; width: 100%; height: auto; margin-bottom: -13%; filter: drop-shadow(0 8px 6px rgb(90 30 10 / 0.25)); }
+
+.counter { position: relative; background: var(--red); color: #fff1dd; padding: 3.6rem var(--gutter) 1.4rem; }
+/* The cream cloth hanging over the edge of the counter. */
+.counter::before { content: ''; position: absolute; inset: 0 0 auto; height: 26px; background: radial-gradient(circle at 20px 6px, #fff8ec 19.5px, transparent 20px) 0 0 / 40px 26px repeat-x; }
+.inner { max-width: 74rem; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 1.5rem; }
+.name { font: 400 clamp(2.5rem, 12.5vw, 5rem)/1.1 var(--script); max-width: none; }
+.inner h3 { font-size: 1.35rem; margin-bottom: 0.5rem; color: #ffd08a; }
+.inner ul { list-style: none; margin: 0; padding: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+.counter a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; text-decoration-color: #ffd08a; text-decoration-thickness: 2px; }
+.counter a:hover { text-decoration-line: underline; }
+.facts li { min-height: 44px; display: flex; align-items: center; }
+.last { max-width: 74rem; margin: 2.2rem auto 0; padding-top: 0.8rem; border-top: 1px solid #c05a5f; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; }
+@media (min-width: 640px) { .inner { grid-template-columns: repeat(3, auto); justify-content: space-between; } .name { grid-column: 1 / -1; } }
+@media (min-width: 1100px) { .inner { grid-template-columns: 1.5fr repeat(3, auto); gap: 3.5rem; } .name { grid-column: auto; } }

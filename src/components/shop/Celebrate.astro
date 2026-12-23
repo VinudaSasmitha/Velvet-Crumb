@@ -1,0 +1,66 @@
+---
+import slice from '../../assets/scenes/slice-540.webp?url';
+import sliceBig from '../../assets/scenes/slice-1080.webp?url';
+import { counterCakes } from '../../config/counter';
+import { days } from '../../config/days';
+import { MIN_NOTICE_DAYS, occasions } from '../../config/options';
+import { designToHash } from '../../lib/designLink';
+import { money } from '../../lib/price';
+import party from './Celebrate.module.css';
+import styles from './Shop.module.css';
+
+const pictures = import.meta.glob<string>('../../assets/cakes/*.{webp,avif}', { eager: true, query: '?url', import: 'default' });
+const file = (name: string) => pictures[`../../assets/cakes/${name}`]!;
+// One tap opens the studio with a cake that already suits the day.
+const all = days.map((day) => {
+  const occasion = occasions.find((o) => o.id === day.id)!;
+  const cake = counterCakes.find((c) => c.id === day.cake)!;
+  return { ...day, name: occasion.name, cake, link: designToHash({ ...cake.design, occasion: day.id, writing: occasion.writing }) };
+});
+const first = all[0]!;
+---
+
+<section class={party.party} id="celebrate" aria-labelledby="celebrate-title" data-notice={MIN_NOTICE_DAYS}
+  style={`--room:${first.room};--ink:${first.ink};--a:${first.bits[0]};--b:${first.bits[1]};--c:${first.bits[2]}`}>
+  <div class={party.bits} aria-hidden="true">{Array.from({ length: 16 }, () => <i />)}</div>
+  <div class={party.head}>
+    <h2 id="celebrate-title">What are we celebrating?</h2>
+    <p>Swipe to the day. Its cake is already waiting for you.</p>
+    <p class={party.soon} data-soon hidden></p>
+  </div>
+  <ul class={party.track} data-track>
+    {all.map((d) => (
+      <li data-day={d.id} data-room={d.room} data-ink={d.ink} data-bits={d.bits.join(' ')} data-date={d.date?.join(' ')}>
+        <a href={d.link} aria-label={`${d.name}: start with ${d.cake.name}, ${money(d.cake.price)}`}>
+          <span class={party.name}>{d.name}</span>
+          <span class={party.stage}>
+            <picture>
+              <source type="image/avif" srcset={`${file(`${d.cake.id}.avif`)} 480w, ${file(`${d.cake.id}-big.avif`)} 900w`} sizes="(min-width: 700px) 30rem, 82vw" />
+              <img src={file(`${d.cake.id}-big.webp`)} width="900" height="900" loading="lazy" decoding="async" alt="" />
+            </picture>
+          </span>
+          <span class={party.line}>{d.line}</span>
+          <span class={party.go}>Start with this cake <b>{money(d.cake.price)}</b></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class={party.days} data-days role="group" aria-label="Choose a day" data-needs-script>
+    {all.map((d, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{d.name}</button>)}
+  </div>
+</section>
+
+<section class={styles.caramel} aria-labelledby="caramel-title">
+  <img src={slice} srcset={`${slice} 540w, ${sliceBig} 1080w`} sizes="(min-width: 900px) 50vw, 100vw" width="1080" height="1350" loading="lazy"
+    alt="A slice being pulled from a cake, with caramel stretching between the two" />
+  <div>
+    <h2 id="caramel-title">The first slice is the best bit</h2>
+    <p class="lede">Choose what goes inside: eleven sponges, nine fillings, and yes, salted caramel is one of them.</p>
+    <a class="button button--main" href="#studio">Choose the inside</a>
+  </div>
+</section>
+
+<script>
+  import { startCelebrate } from '../../lib/celebrate';
+  startCelebrate(document.getElementById('celebrate')!);
+</script>

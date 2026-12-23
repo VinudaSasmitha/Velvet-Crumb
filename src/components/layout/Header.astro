@@ -1,0 +1,16 @@
+---
+import { shop } from '../../config/shop';
+import { withBase } from '../../lib/paths';
+import styles from './Header.module.css';
+import SoundToggle from './SoundToggle';
+---
+
+<header class={styles.header}>
+  <a class={styles.wordmark} href={withBase('/')}>{shop.name}</a>
+  <nav class={styles.nav} aria-label="Main">
+    <a href="#signature">Our cakes</a>
+    <a href="#studio">Design yours</a>
+    <a href="#celebrate">Occasions</a>
+  </nav>
+  <SoundToggle client:idle />
+</header>

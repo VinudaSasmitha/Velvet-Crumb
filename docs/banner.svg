@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Velvet &amp; Crumb, a boutique cake shop website">
+  <rect width="1200" height="420" rx="28" fill="#3B2219"/>
+  <rect x="18" y="18" width="1164" height="384" rx="16" fill="none" stroke="#B08A4A"/>
+  <circle cx="930" cy="210" r="150" fill="#F2D5CF"/>
+  <!-- two-tier cake -->
+  <ellipse cx="930" cy="318" rx="128" ry="18" fill="#B08A4A"/>
+  <path d="M832 232v70c0 24 196 24 196 0v-70z" fill="#FBF5EC"/>
+  <ellipse cx="930" cy="232" rx="98" ry="22" fill="#8E2F3F"/>
+  <path d="M832 232c0 10 8 30 18 30s8-12 18-12 8 30 20 30 10-22 22-22 10 14 22 14 12-24 24-24 10 34 22 34 10-30 22-30 10 14 18 14 10-24 10-34c-20 30-176 30-196 0z" fill="#8E2F3F"/>
+  <path d="M870 158v62c0 17 120 17 120 0v-62z" fill="#FBF5EC"/>
+  <ellipse cx="930" cy="158" rx="60" ry="15" fill="#E9B8B0"/>
+  <circle cx="930" cy="141" r="15" fill="#8E2F3F"/>
+  <path d="M930 128q4-22 24-26" fill="none" stroke="#3B2219" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#FBF5EC" font-family="Georgia, 'Times New Roman', serif">
+    <text x="80" y="185" font-size="76" font-weight="bold">Velvet &amp; Crumb</text>
+    <text x="82" y="242" font-size="28" font-style="italic" fill="#F2D5CF">A patisserie menu, brought to life.</text>
+  </g>
+  <path d="M82 282q20-24 40 0t40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#B08A4A" stroke-width="3" stroke-linecap="round"/>
+  <text x="82" y="335" font-family="Arial, sans-serif" font-size="18" letter-spacing="3" fill="#B08A4A">ASTRO  ·  PREACT  ·  TYPESCRIPT  ·  HAND-MADE SVG</text>
+</svg>

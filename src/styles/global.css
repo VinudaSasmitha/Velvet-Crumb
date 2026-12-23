@@ -1,0 +1,90 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; background: var(--night); color-scheme: dark; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cream);
+  font: 400 var(--step-0) / 1.65 var(--sans);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--step-3); }
+h2 { font-size: var(--step-2); }
+p { margin: 0; max-width: 34rem; }
+
+a { color: inherit; text-underline-offset: 0.3em; }
+
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border: 1px solid var(--soft);
+  border-radius: 999px;
+  background: rgb(21 15 22 / 0.55);
+  color: var(--cream);
+  font: inherit;
+  text-decoration: none;
+  cursor: var(--bag-on, pointer), pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.button:hover { background: var(--wood); }
+.button:active { transform: scale(0.97); }
+.button--main { background: var(--awning); border-color: var(--awning); }
+.button--main:hover { background: #c92a36; }
+.button:disabled { opacity: 0.45; cursor: default; }
+
+.section { padding: var(--section) var(--gutter); max-width: 82rem; margin-inline: auto; }
+.lede { color: var(--soft); margin-top: 0.75rem; }
+
+/* The shop's awning, used as the edge between parts of the page. */
+.awning {
+  height: 34px;
+  background: repeating-linear-gradient(90deg, var(--awning) 0 34px, #f0dfcb 34px 68px);
+  -webkit-mask: radial-gradient(17px at 17px 17px, #000 98%, transparent) 0 0 / 34px 34px, linear-gradient(#000, #000) 0 0 / 100% 17px no-repeat;
+  mask: radial-gradient(17px at 17px 17px, #000 98%, transparent) 0 0 / 34px 34px, linear-gradient(#000, #000) 0 0 / 100% 17px no-repeat;
+}
+
+input, textarea, select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--soft);
+  border-radius: 10px;
+  background: var(--night);
+  color: var(--cream);
+  font: inherit;
+}
+input[type='checkbox'], input[type='radio'] { width: 22px; min-height: 22px; accent-color: var(--awning); }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  padding: 0.75rem 1rem;
+  background: var(--awning);
+  color: var(--cream);
+  z-index: 50;
+}
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

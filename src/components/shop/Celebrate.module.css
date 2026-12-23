@@ -1,0 +1,45 @@
+@property --room { syntax: '<color>'; inherits: true; initial-value: #f7a9bb; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #4a0f22; }
+/* A room painted in the colour of the day. The cakes slide past on one long stage. */
+.party { position: relative; overflow: hidden; padding: clamp(3.2rem, 8vw, 6rem) 0 clamp(2.4rem, 6vw, 4rem); background: var(--room); color: var(--ink); transition: --room 0.6s, --ink 0.4s; }
+.head { padding: 0 var(--gutter); display: grid; justify-items: center; text-align: center; position: relative; z-index: 1; }
+.head h2 { font-size: clamp(2.1rem, 1.3rem + 3.6vw, 4.4rem); }
+.head p { margin-top: 0.7rem; font-size: 1.1rem; }
+.soon { display: inline-block; padding: 0.4rem 1rem; border-radius: 20px; background: var(--ink); color: var(--room); }
+
+.track { --wide: min(82vw, 30rem, max(18rem, 52svh)); position: relative; list-style: none; margin: 0; padding: 0 calc(50% - var(--wide) / 2); display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; perspective: 1100px; }
+.track li { --d: 0; flex: 0 0 var(--wide); min-width: 0; scroll-snap-align: center; }
+.track a { display: grid; justify-items: center; padding-bottom: 0.8rem; color: var(--ink); text-decoration: none; text-align: center; transform: rotateY(calc(var(--d) * -26deg)) scale(calc(1 - max(var(--d), -1 * var(--d)) * 0.24)); cursor: var(--bag-on, pointer), pointer; }
+.track a:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; border-radius: 24px; }
+/* The name stands behind the cake, as big as the room allows. */
+.name { margin-top: 1.2rem; font: 400 calc(var(--wide) * 0.132)/1.15 var(--serif); white-space: nowrap; opacity: calc(1 - max(var(--d), -1 * var(--d)) * 1.7); transform: translateX(calc(var(--d) * 40%)); }
+.stage { position: relative; display: block; width: 100%; margin-top: -11%; }
+/* Light from above, and a round stand for the cake. */
+.stage::before { content: ''; position: absolute; inset: 14% 6% 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.55), transparent); }
+.stage img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1; margin-bottom: -9%; filter: drop-shadow(0 18px 16px rgb(40 10 10 / 0.28)); transform: translateX(calc(var(--d) * -14%)); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .stage img { transition: scale 0.4s cubic-bezier(0.2, 1.6, 0.4, 1), rotate 0.4s; } .track a:hover img { scale: 1.05; rotate: -2deg; } }
+.line { position: relative; font-size: 1.1rem; line-height: 1.4; max-width: 24rem; padding: 0 0.5rem; }
+.go { position: relative; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.1rem 0.7rem; min-height: 54px; max-width: 94%; margin-top: 1rem; padding: 0.4rem 1.3rem; border-radius: 27px; background: var(--ink); color: var(--room); }
+.go b { font: 400 1.15rem var(--serif); white-space: nowrap; }
+
+.days { position: relative; display: flex; gap: 0.3rem; overflow-x: auto; margin-top: 1.4rem; padding: 4px var(--gutter); scrollbar-width: none; }
+.days button { flex: none; min-height: 46px; padding: 0 1rem; border: 0; border-radius: 23px; background: none; color: inherit; font: inherit; cursor: var(--bag-on, pointer), pointer; }
+.days button:hover { background: rgb(255 255 255 / 0.22); }
+.days [aria-pressed='true'], .days [aria-pressed='true']:hover { background: var(--ink); color: var(--room); }
+.days button:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+@media (min-width: 1240px) { .days { justify-content: center; } }
+@media (scripting: none) { .days { display: none; } }
+
+/* Paper confetti in the colours of the day. It falls only while the section is on screen. */
+.bits { position: absolute; inset: 0; pointer-events: none; }
+.bits i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; background: var(--a); opacity: 0.85; animation: fall 11s linear infinite paused; }
+.party[data-on] .bits i { animation-play-state: running; }
+.bits i:nth-child(3n) { background: var(--b); width: 12px; height: 12px; border-radius: 50%; }
+.bits i:nth-child(3n + 1) { background: var(--c); width: 8px; height: 20px; }
+.bits i:nth-child(1) { left: 4%; animation-delay: -1s; } .bits i:nth-child(2) { left: 11%; animation-delay: -7s; animation-duration: 14s; } .bits i:nth-child(3) { left: 17%; animation-delay: -4s; } .bits i:nth-child(4) { left: 24%; animation-delay: -9s; }
+.bits i:nth-child(5) { left: 31%; animation-delay: -2s; animation-duration: 13s; } .bits i:nth-child(6) { left: 38%; animation-delay: -11s; animation-duration: 15s; } .bits i:nth-child(7) { left: 44%; animation-delay: -6s; } .bits i:nth-child(8) { left: 51%; animation-delay: -3s; animation-duration: 12s; }
+.bits i:nth-child(9) { left: 57%; animation-delay: -8s; } .bits i:nth-child(10) { left: 63%; animation-delay: -5s; animation-duration: 14s; } .bits i:nth-child(11) { left: 69%; animation-delay: -10s; } .bits i:nth-child(12) { left: 75%; animation-delay: -1s; animation-duration: 13s; }
+.bits i:nth-child(13) { left: 81%; animation-delay: -6s; } .bits i:nth-child(14) { left: 87%; animation-delay: -12s; animation-duration: 15s; } .bits i:nth-child(15) { left: 92%; animation-delay: -4s; } .bits i:nth-child(16) { left: 97%; animation-delay: -9s; animation-duration: 12s; }
+@keyframes fall { to { transform: translate(40px, 74rem) rotate(900deg) rotateY(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bits { display: none; } .track { perspective: none; } .party { transition: none; } }
+:global([data-tier='lite']) .bits { display: none; }
